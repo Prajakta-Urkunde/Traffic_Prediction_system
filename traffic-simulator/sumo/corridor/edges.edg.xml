@@ -1,0 +1,26 @@
+<edges>
+
+    <edge id="westA_A" from="westA" to="A" numLanes="2" speed="13.9"/>
+    <edge id="A_westA" from="A" to="westA" numLanes="2" speed="13.9"/>
+
+    <edge id="A_B" from="A" to="B" numLanes="2" speed="13.9"/>
+    <edge id="B_A" from="B" to="A" numLanes="2" speed="13.9"/>
+
+    <edge id="northA_A" from="northA" to="A" numLanes="2" speed="13.9"/>
+    <edge id="A_northA" from="A" to="northA" numLanes="2" speed="13.9"/>
+
+    <edge id="southA_A" from="southA" to="A" numLanes="2" speed="13.9"/>
+    <edge id="A_southA" from="A" to="southA" numLanes="2" speed="13.9"/>
+
+    <edge id="northB_B" from="northB" to="B" numLanes="2" speed="13.9"/>
+    <edge id="B_northB" from="B" to="northB" numLanes="2" speed="13.9"/>
+
+    <edge id="southB_B" from="southB" to="B" numLanes="2" speed="13.9"/>
+    <edge id="B_southB" from="B" to="southB" numLanes="2" speed="13.9"/>
+
+    <edge id="eastB_B" from="eastB" to="B" numLanes="2" speed="13.9"/>
+    <edge id="B_eastB" from="B" to="eastB" numLanes="2" speed="13.9"/>
+
+</edges>
+
+

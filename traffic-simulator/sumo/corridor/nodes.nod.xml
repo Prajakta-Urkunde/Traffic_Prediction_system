@@ -1,0 +1,16 @@
+<nodes>
+    <node id="A" x="0" y="0" type="traffic_light"/>
+    <node id="B" x="300" y="0" type="traffic_light"/>
+
+    <!-- Vertical roads A -->
+    <node id="northA" x="0" y="200"/>
+    <node id="southA" x="0" y="-200"/>
+
+    <!-- Vertical roads B -->
+    <node id="northB" x="300" y="200"/>
+    <node id="southB" x="300" y="-200"/>
+
+    <!-- Horizontal ends -->
+    <node id="westA" x="-200" y="0"/>
+    <node id="eastB" x="500" y="0"/>
+</nodes>

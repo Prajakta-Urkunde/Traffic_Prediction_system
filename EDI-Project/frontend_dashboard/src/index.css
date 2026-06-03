@@ -1,0 +1,440 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles - Neon Cyber Theme */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #020617;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Mobile responsive handled by Tailwind */
+
+/* Neon Cyber Theme Styles - Improved Readability */
+
+/* Override default browser input styling */
+input, select, textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  background-color: #020617 !important;
+  border: 1px solid #a855f7 !important;
+  color: white !important;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5) !important;
+}
+
+/* Remove default select arrow and add custom styling */
+select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a855f7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 32px !important;
+}
+
+/* Override Ant Design input styling */
+.ant-input, .ant-select-selector, .ant-input-affix-wrapper, .ant-input-number {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.ant-input:hover, .ant-select-selector:hover, .ant-input-affix-wrapper:hover, .ant-input-number:hover {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input:focus, .ant-select-focused .ant-select-selector, .ant-input-affix-wrapper:focus, .ant-input-number:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Override Ant Design select dropdown */
+.ant-select-dropdown {
+  background-color: #0f172a !important;
+  border: 1px solid #a855f7 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3) !important;
+}
+
+.ant-select-item {
+  color: white !important;
+  background-color: transparent !important;
+}
+
+.ant-select-item:hover {
+  background-color: #1e293b !important;
+}
+
+.ant-select-item-option-selected {
+  background-color: #1e293b !important;
+  color: #22d3ee !important;
+}
+
+/* Override Ant Design password input */
+.ant-input-password {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-password:hover {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-password:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-password input {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Override Ant Design input number */
+.ant-input-number {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-number:hover {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-number:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input-number input {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Override Ant Design Form.Item */
+.ant-form-item {
+  margin-bottom: 0 !important;
+}
+
+.ant-form-item-control-input {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Override Ant Design select arrow */
+.ant-select-arrow {
+  color: #a855f7 !important;
+}
+
+.ant-select:hover .ant-select-arrow {
+  color: #22d3ee !important;
+}
+
+/* Override Ant Design placeholder text */
+.ant-input::placeholder, .ant-input-password input::placeholder, .ant-input-number input::placeholder {
+  color: #9ca3af !important;
+  opacity: 1 !important;
+}
+
+/* Neon cards with dark backgrounds and neon borders */
+.chart-container {
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+  border: 1px solid #0891b2;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 
+    0 0 20px rgba(8, 145, 178, 0.2),
+    0 0 40px rgba(139, 92, 246, 0.1),
+    inset 0 0 20px rgba(8, 145, 178, 0.03);
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.chart-container:hover {
+  box-shadow: 
+    0 0 30px rgba(8, 145, 178, 0.3),
+    0 0 60px rgba(139, 92, 246, 0.15),
+    inset 0 0 30px rgba(8, 145, 178, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Neon metric cards with high contrast */
+.metric-card {
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+  border: 1px solid #8b5cf6;
+  color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 
+    0 0 20px rgba(139, 92, 246, 0.2),
+    0 0 40px rgba(8, 145, 178, 0.1),
+    inset 0 0 20px rgba(139, 92, 246, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.metric-card:hover {
+  box-shadow: 
+    0 0 30px rgba(139, 92, 246, 0.3),
+    0 0 60px rgba(8, 145, 178, 0.15),
+    inset 0 0 30px rgba(139, 92, 246, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Neon text shadows for emphasis only */
+.neon-text {
+  text-shadow: 
+    0 0 8px rgba(8, 145, 178, 0.6),
+    0 0 16px rgba(139, 92, 246, 0.3);
+}
+
+.neon-text-purple {
+  text-shadow: 
+    0 0 8px rgba(139, 92, 246, 0.6),
+    0 0 16px rgba(8, 145, 178, 0.3);
+}
+
+/* Neon numbers and metrics */
+.neon-number {
+  color: #0891b2;
+  text-shadow: 
+    0 0 10px rgba(8, 145, 178, 0.8),
+    0 0 20px rgba(139, 92, 246, 0.4);
+  font-weight: bold;
+}
+
+.neon-number-purple {
+  color: #8b5cf6;
+  text-shadow: 
+    0 0 10px rgba(139, 92, 246, 0.8),
+    0 0 20px rgba(8, 145, 178, 0.4);
+  font-weight: bold;
+}
+
+/* Neon buttons with better contrast */
+.neon-button {
+  background: linear-gradient(135deg, #0891b2 0%, #8b5cf6 100%);
+  border: 1px solid #0891b2;
+  color: white;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 0 15px rgba(8, 145, 178, 0.3),
+    0 0 30px rgba(139, 92, 246, 0.1);
+}
+
+.neon-button:hover {
+  box-shadow: 
+    0 0 25px rgba(8, 145, 178, 0.5),
+    0 0 50px rgba(139, 92, 246, 0.2),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Grid layouts with proper flex */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  padding: 0;
+}
+
+/* Content wrapper removed - using Tailwind flex-1 */
+
+/* Status indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.status-high {
+  background-color: #ef4444;
+  animation: pulse-red 2s infinite;
+}
+
+.status-medium {
+  background-color: #f59e0b;
+  animation: pulse-yellow 2s infinite;
+}
+
+.status-low {
+  background-color: #10b981;
+  animation: pulse-green 2s infinite;
+}
+
+/* Animations */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes pulse-yellow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+/* Ant Design Neon Theme Overrides - Improved Readability */
+.ant-menu-dark {
+  background: transparent !important;
+  border-right: 1px solid #0891b2 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: linear-gradient(135deg, #0891b2 0%, #8b5cf6 100%) !important;
+  color: white !important;
+  text-shadow: 0 0 8px rgba(8, 145, 178, 0.6);
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+  background: rgba(8, 145, 178, 0.1) !important;
+  color: #0891b2 !important;
+}
+
+.ant-card {
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%) !important;
+  border: 1px solid #0891b2 !important;
+  color: white !important;
+}
+
+.ant-card-head {
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%) !important;
+  border-bottom: 1px solid #0891b2 !important;
+}
+
+.ant-card-head-title {
+  color: white !important;
+  text-shadow: 0 0 8px rgba(8, 145, 178, 0.6);
+}
+
+.ant-card-body {
+  color: white !important;
+}
+
+.ant-statistic-title {
+  color: #e2e8f0 !important;
+  text-shadow: none;
+}
+
+.ant-statistic-content {
+  color: white !important;
+}
+
+.ant-progress-bg {
+  background: linear-gradient(90deg, #0891b2 0%, #8b5cf6 100%) !important;
+}
+
+.ant-list-item {
+  border-bottom: 1px solid rgba(8, 145, 178, 0.2) !important;
+  color: white !important;
+}
+
+.ant-list-item-content {
+  color: white !important;
+}
+
+.ant-tag {
+  background: rgba(8, 145, 178, 0.1) !important;
+  border: 1px solid #0891b2 !important;
+  color: #0891b2 !important;
+  box-shadow: 0 0 10px rgba(8, 145, 178, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  
+  .chart-container {
+    padding: 16px;
+    margin: 0 16px 16px 16px;
+  }
+  
+  .metric-card {
+    padding: 16px;
+    margin: 0 16px 16px 16px;
+  }
+}

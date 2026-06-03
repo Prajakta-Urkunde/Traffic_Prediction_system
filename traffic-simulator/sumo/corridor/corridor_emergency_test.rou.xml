@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ========================================
+     EMERGENCY VEHICLE SIGNAL PREEMPTION TEST ROUTES
+     ========================================
+     This file contains test scenarios for the EVSP system.
+     
+     VEHICLE TYPES:
+     - "default": Normal traffic vehicles
+     - "emergency": Emergency vehicles (ambulances, fire trucks, police)
+     
+     DO NOT mix this file with the auto-generated corridor.rou.xml
+     Use with: sumo -c corridor.sumocfg, add route-files corridor_emergency_test.rou.xml
+     
+     ======================================== -->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- ========================================
+         VEHICLE TYPES DEFINITION
+         ======================================== -->
+    
+    <!-- Standard traffic vehicle -->
+    <vType id="default" accel="0.8" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="15"/>
+    
+    <!-- Emergency vehicle (ambulance, fire truck, police) -->
+    <!-- Characteristics: Faster, more aggressive, distinctive color in GUI -->
+    <vType id="emergency" accel="1.2" decel="5.0" sigma="0.0" length="6" minGap="2.0" maxSpeed="20" color="255,0,0"/>
+    
+    
+    <!-- ========================================
+         TEST SCENARIO 1: Single Emergency Vehicle (North->South at Junction A)
+         ======================================== 
+         
+         Simulates ambulance approaching Junction A from North
+         Expected behavior:
+         - Detected around step 80-100
+         - Current direction overridden
+         - GREEN signal set toward South
+         - Emergency vehicle passes smooth
+         - Normal control resumes
+    -->
+    
+    <vehicle id="ambulance_test_1" type="emergency" depart="50" departSpeed="12">
+        <route edges="northA_A A_B"/>
+    </vehicle>
+    
+    
+    <!-- ========================================
+         TEST SCENARIO 2: Fire Truck (East->West at Junction B)
+         ======================================== 
+         
+         Fire truck approaching Junction B from East
+         Expected: Preemption activates, clears East->West path
+    -->
+    
+    <vehicle id="firetruck_test_1" type="emergency" depart="200" departSpeed="14">
+        <route edges="eastB_B B_A"/>
+    </vehicle>
+    
+    
+    <!-- ========================================
+         TEST SCENARIO 3: Police Car (South->North at Junction B)
+         ======================================== 
+         
+         Police car approaching Junction B from South
+         Expected: Rapid preemption, maintains green until cleared
+    -->
+    
+    <vehicle id="police_test_1" type="emergency" depart="400" departSpeed="13">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    
+    
+    <!-- ========================================
+         BACKGROUND TRAFFIC
+         ======================================== 
+         
+         Regular vehicles to create realistic queue conditions
+         Emergency detection should work over background traffic
+    -->
+    
+    <!-- North->South traffic (junction A) -->
+    <vehicle id="traffic_ns_001" type="default" depart="45" departSpeed="10">
+        <route edges="northA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_ns_002" type="default" depart="47" departSpeed="10">
+        <route edges="northA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_ns_003" type="default" depart="49" departSpeed="10">
+        <route edges="northA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_ns_004" type="default" depart="51" departSpeed="10">
+        <route edges="northA_A A_B"/>
+    </vehicle>
+    
+    <!-- West->East traffic (junction A) -->
+    <vehicle id="traffic_we_001" type="default" depart="50" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_we_002" type="default" depart="55" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_we_003" type="default" depart="60" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_we_004" type="default" depart="65" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_we_005" type="default" depart="70" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    
+    <!-- Return traffic (junction B) -->
+    <vehicle id="traffic_bw_001" type="default" depart="55" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_bw_002" type="default" depart="65" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_bw_003" type="default" depart="75" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    
+    <!-- East->West traffic at B (background for firetruck test) -->
+    <vehicle id="traffic_east_fw_001" type="default" depart="180" departSpeed="10">
+        <route edges="eastB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_east_fw_002" type="default" depart="185" departSpeed="10">
+        <route edges="eastB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_east_fw_003" type="default" depart="190" departSpeed="10">
+        <route edges="eastB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_east_fw_004" type="default" depart="195" departSpeed="10">
+        <route edges="eastB_B B_A"/>
+    </vehicle>
+    
+    <!-- South->North traffic at B (background for police test) -->
+    <vehicle id="traffic_south_north_001" type="default" depart="380" departSpeed="10">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_south_north_002" type="default" depart="385" departSpeed="10">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_south_north_003" type="default" depart="390" departSpeed="10">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_south_north_004" type="default" depart="395" departSpeed="10">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_south_north_005" type="default" depart="400" departSpeed="10">
+        <route edges="southB_B B_A"/>
+    </vehicle>
+    
+    <!-- Cross traffic (additional scenarios) -->
+    <vehicle id="traffic_cross_001" type="default" depart="100" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_cross_002" type="default" depart="110" departSpeed="10">
+        <route edges="A_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_cross_003" type="default" depart="120" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    
+    <!-- More vehicles for longer simulation -->
+    <vehicle id="traffic_long_001" type="default" depart="150" departSpeed="10">
+        <route edges="northA_A A_B B_A"/>
+    </vehicle>
+    <vehicle id="traffic_long_002" type="default" depart="160" departSpeed="10">
+        <route edges="B_A A_B"/>
+    </vehicle>
+    <vehicle id="traffic_long_003" type="default" depart="170" departSpeed="10">
+        <route edges="westA_A A_B"/>
+    </vehicle>
+    
+</routes>
+
+<!-- ========================================
+     USAGE INSTRUCTIONS
+     ======================================== 
+     
+     1. Using this test file with sumo-gui:
+        sumo-gui -c corridor.sumocfg, route-files corridor_emergency_test.rou.xml
+     
+     2. Run with Python environment:
+        Edit corridor.sumocfg to use corridor_emergency_test.rou.xml
+     
+     3. Monitor emergency.log:
+        tail -f emergency.log  (Linux/Mac)
+        Get-Content emergency.log -Wait  (Windows PowerShell)
+     
+     4. Expected Emergency Events:
+        - Step ~80-100: Ambulance detection at A (from North)
+        - Step ~200-220: Firetruck detection at B (from East)
+        - Step ~400-420: Police detection at B (from South)
+     
+     5. Expected Behavior per Emergency:
+        - Yellow transition (3 steps)
+        - Green signal for emergency direction
+        - Hold until vehicle position indicates clearance
+        - Resume adaptive control
+     
+     ======================================== -->

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- VEHICLE TYPES -->
+    <vType id="emergency" accel="0.8" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="15" guiShape="passenger" color="1,0,0"/>
+    <vType id="default"   accel="0.8" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="15"/>
+
+    <!-- DYNAMIC NORMAL FLOWS - REDUCED to prevent congestion and teleporting -->
+    <!-- These start at 0 and run throughout simulation - reduced probabilities by 25% -->
+    <flow id="normal_flow_1"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="southA_A A_B"/></flow>
+    <flow id="normal_flow_2"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="eastB_B B_A A_northA"/></flow>
+    <flow id="normal_flow_3"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="southA_A A_B B_eastB"/></flow>
+    <flow id="normal_flow_4"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="westA_A A_B"/></flow>
+    <flow id="normal_flow_5"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="northA_A A_B"/></flow>
+    <flow id="normal_flow_6"  type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="B_A"/></flow>
+    <flow id="normal_flow_7"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="A_B B_A A_northA"/></flow>
+    <flow id="normal_flow_8"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="southA_A A_B B_A"/></flow>
+    <flow id="normal_flow_9"  type="default" begin="0" end="1500" probability="0.06"  departLane="best" departSpeed="max"><route edges="southB_B B_A A_B"/></flow>
+    <flow id="normal_flow_10" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="southB_B B_eastB"/></flow>
+    <flow id="normal_flow_11" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="northB_B B_southB"/></flow>
+    <flow id="normal_flow_12" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="A_B"/></flow>
+    <flow id="normal_flow_13" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="westA_A A_southA"/></flow>
+    <flow id="normal_flow_14" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="eastB_B B_northB"/></flow>
+    <flow id="normal_flow_15" type="default" begin="0" end="1500" probability="0.045" departLane="best" departSpeed="max"><route edges="southB_B B_A A_northA"/></flow>
+
+    <!-- DYNAMIC EMERGENCY FLOWS (probability-based) - Start at different times -->
+    <flow id="emergency_flow_1" type="emergency" begin="10" end="1400" probability="0.05" departLane="best" departSpeed="max">
+        <route edges="northA_A A_B B_A"/>
+    </flow>
+
+    <flow id="emergency_flow_2" type="emergency" begin="20" end="1400" probability="0.05" departLane="best" departSpeed="max">
+        <route edges="eastB_B B_A A_B"/>
+    </flow>
+
+    <flow id="emergency_flow_3" type="emergency" begin="30" end="1400" probability="0.05" departLane="best" departSpeed="max">
+        <route edges="southB_B B_A A_northA"/>
+    </flow>
+
+</routes>

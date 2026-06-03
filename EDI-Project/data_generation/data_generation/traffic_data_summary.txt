@@ -1,0 +1,54 @@
+Traffic Data Generation Summary Report
+==================================================
+
+Total Records: 14400
+Date Range: 2024-01-01 00:00:00 to 2024-01-30 23:00:00
+Intersections: 20
+
+Intersection Statistics:
+------------------------------
+                      vehicle_count          average_speed             historical_violation_count            
+                               mean  max min          mean    max  min                       mean  max    sum
+intersection_name                                                                                            
+Astoria                       46.84  124   8         27.59  55.27  5.0                       3.22   17   2316
+Bronx Zoo                     33.79   98   5         26.74  56.27  5.0                       2.87   13   2068
+Brooklyn Bridge               59.20  203   6         22.74  57.68  5.0                      10.20   46   7346
+Bushwick                      40.25  125   6         26.03  54.97  5.0                       4.22   19   3039
+Central Park South            45.23  122   7         26.87  54.98  5.0                       3.10   16   2233
+Co-op City                    29.68   73   5         28.72  63.76  5.0                       1.87    8   1343
+Downtown Brooklyn             65.47  197  10         25.49  53.37  5.0                       7.46   30   5370
+Empire State Building         60.58  327   8         25.42  53.31  5.0                       5.98   56   4309
+Flushing                      58.71  163   9         26.59  56.92  5.0                       5.39   22   3883
+Fordham                       37.28  142   4         23.69  59.30  5.0                       5.79   27   4170
+Grand Central                 73.18  421   8         24.09  56.72  5.0                       8.75   75   6299
+Grand Concourse               40.69  120   6         24.85  55.71  5.0                       5.40   27   3888
+Jackson Heights               48.36  146   7         26.54  58.18  5.0                       4.44   23   3196
+Jamaica Center                52.19  175   6         24.73  56.91  5.0                       6.87   32   4947
+Long Island City              51.32  165   6         25.29  57.03  5.0                       5.96   30   4289
+Park Slope                    38.06  100   7         28.33  56.18  5.0                       2.53   15   1820
+Times Square                  87.28  504   8         22.54  52.64  5.0                      14.77  147  10633
+Union Square                  53.39  165   7         24.34  51.20  5.0                       7.20   36   5181
+Williamsburg                  50.37  152   8         26.35  55.65  5.0                       4.69   24   3378
+Yankee Stadium                54.14  213   5         22.70  58.40  5.0                      10.34  109   7447
+
+Weather Distribution:
+--------------------
+weather_condition
+cloudy    5280
+rain      3840
+snow      3360
+fog        960
+clear      960
+
+Congestion Level Distribution:
+------------------------------
+congestion_level
+low       6295
+medium    5172
+high      1568
+severe    1365
+
+Special Events:
+---------------
+Total special event records: 120
+Percentage: 0.83%
